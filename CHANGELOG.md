@@ -4,9 +4,34 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 For more details, please refer to `PackageReleaseNotes.txt` on a per assembly basis in the `.nuget` folder.
 
-## [2.0.1] - 2026-12-14
+## [2.0.1] - 2026-12-18
 
-This is a service update that focuses on package dependencies.
+This is a patch release that leaves the source code under `src/` unchanged, so the public API of both packages is unchanged, but it moves the Console package's runtime dependency `Codebelt.Bootstrapper.Console` to a new major version, 6.0.0. It also adds DocFX run actions, replaces the CI pipeline with separate workflows, and upgrades package dependencies.
+
+### Added
+
+- Added DocFX run actions that link API examples on type pages to generated native and Docker PowerShell scripts, with a build script, a test helper and template support for the run-action client,
+- Added GitHub Actions workflows for pull request verification, prereleases, releases, deployments and post-release assurance, along with the DocFX completion script and its test.
+
+### Changed
+
+- Updated `Cuemon.Core` from 11.0.0 to 11.0.1 in the core package and `Codebelt.Bootstrapper.Console` from 5.2.3 to 6.0.0 in the Console package,
+- Updated `Codebelt.Extensions.Xunit.App` from 13.0.0 to 13.0.1, `Codebelt.Coverlet.MTP` from 11.0.0 to 11.1.0, `Microsoft.NET.Test.Sdk` from 18.12.0 to 18.13.0, `xunit.v3` and `xunit.v3.runner.console` from 4.0.3 to 4.0.4, `xunit.runner.visualstudio` from 4.0.1 to 4.0.2, and `SonarAnalyzer.CSharp` from 10.36.0.15337 to 10.38.0.16364,
+- Updated `.docfx/docfx.json` to use an unversioned xref map, stop setting the `TargetFramework` metadata property, and include the `templates/modern` template,
+- Updated the DocFX image build to use the shared `codebeltnet/docfx` builder image, pinned by image ID, and to sign metadata only when the strong-name key is present,
+- Updated the examples and run-action links on the `BenchmarkWorkspace`, `BenchmarkWorkspaceOptions`, `BenchmarkWorkspaceOptionsExtensions`, `BenchmarkContext`, `BenchmarkProgram` and `ServiceCollectionExtensions` type pages,
+- Updated the service-update workflow and `bump-nuget.py` so service updates accept canonical `source-repo` and `source-version` keys with legacy fallback and run only from `main`,
+- Updated the scorecard workflow to drop its read-all token permissions and move its actions to current major version tags,
+- Updated downstream dispatch to wait for release assurance and to send both canonical and legacy payload keys,
+- Updated `.github/CONTRIBUTING.md` with the workflow layout and the release and deployment handoffs,
+- Updated the README CI badge to the PR flow workflow and added a Greptile badge,
+- Updated `.gitignore` to ignore generated `.docfx/run-actions/` output,
+- Updated `AGENTS.md` with DocFX run-action rules and the restriction that include directives appear only on namespace pages.
+
+### Removed
+
+- Removed `.github/workflows/ci-pipeline.yml`, which the new verification, pull request and release workflows replace,
+- Removed `.docfx/Dockerfile.docfx` and `.docfx/nginx.conf`, which the DocFX image no longer uses.
 
 ## [2.0.0] - 2026-11-12
 
@@ -223,6 +248,7 @@ This is the initial stable release of the `Codebelt.Extensions.BenchmarkDotNet` 
 - ADDED `BenchmarkProgram` class in the Codebelt.Extensions.BenchmarkDotNet.Console namespace that provides the main entry point for hosting and running benchmarks using BenchmarkDotNet,
 - ADDED `BenchmarkWorker` class in the Codebelt.Extensions.BenchmarkDotNet.Console namespace that is responsible for executing benchmarks within the console host.
 
+[2.0.1]: https://github.com/codebeltnet/benchmarkdotnet/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/codebeltnet/benchmarkdotnet/compare/v1.3.5...v2.0.0
 [1.3.5]: https://github.com/codebeltnet/benchmarkdotnet/compare/v1.3.4...v1.3.5
 [1.3.4]: https://github.com/codebeltnet/benchmarkdotnet/compare/v1.3.3...v1.3.4
