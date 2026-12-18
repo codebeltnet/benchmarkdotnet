@@ -7,6 +7,7 @@ The following example configures a `BenchmarkWorkspaceOptions` instance with the
 
 ```csharp
 using System;
+using System.IO;
 using Codebelt.Extensions.BenchmarkDotNet;
 
 namespace MyBenchmarks;
@@ -18,7 +19,7 @@ public static class Program
         var options = new BenchmarkWorkspaceOptions
         {
             // pin the workspace to a specific repository layout
-            RepositoryPath = @"C:\Repos\MyBenchmarkRepo",
+            RepositoryPath = Path.Combine(Path.GetTempPath(), "MyBenchmarkRepo"),
             RepositoryTuningFolder = "tuning",
             RepositoryReportsFolder = "reports",
             TargetFrameworkMoniker = "net10.0",
@@ -37,3 +38,7 @@ public static class Program
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="36621eacb28a45eaa8ec9eae"><a href="~/run-actions/36621eacb28a45eaa8ec9eae/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/36621eacb28a45eaa8ec9eae/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

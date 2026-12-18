@@ -7,6 +7,7 @@ The following example registers a benchmark workspace through the non-generic `A
 
 ```csharp
 using System;
+using System.IO;
 using System.Reflection;
 using Codebelt.Extensions.BenchmarkDotNet;
 using Microsoft.Extensions.DependencyInjection;
@@ -31,18 +32,24 @@ public static class Program
         {
             var defaultWorkspace = provider.GetRequiredService<IBenchmarkWorkspace>();
             var defaultOptions = provider.GetRequiredService<BenchmarkWorkspaceOptions>();
-            Console.WriteLine($"default: {defaultWorkspace.GetType().Name} / {defaultOptions.BenchmarkProjectSuffix}");
+            Console.WriteLine($"default suffix: {defaultOptions.BenchmarkProjectSuffix}");
+            Console.WriteLine($"default workspace is shared: {ReferenceEquals(defaultWorkspace, provider.GetRequiredService<IBenchmarkWorkspace>())}");
         }
 
         // generic registration: any IBenchmarkWorkspace implementation
         var typed = new ServiceCollection();
-        typed.AddBenchmarkWorkspace<FakeWorkspace>(setup: o => o.RepositoryPath = @"C:\Repos\MyRepo");
+        typed.AddBenchmarkWorkspace<FakeWorkspace>(setup: o => o.RepositoryPath = Path.Combine(Path.GetTempPath(), "MyRepo"));
         using (var typedProvider = typed.BuildServiceProvider())
         {
             var customWorkspace = typedProvider.GetRequiredService<IBenchmarkWorkspace>();
             var customOptions = typedProvider.GetRequiredService<BenchmarkWorkspaceOptions>();
-            Console.WriteLine($"custom: {customWorkspace.GetType().Name} / {customOptions.RepositoryPath}");
+            Console.WriteLine($"custom assemblies: {customWorkspace.LoadBenchmarkAssemblies().Length}");
+            Console.WriteLine($"custom repository: {customOptions.RepositoryPath}");
         }
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="809bb00b341e220e9eaeeccc"><a href="~/run-actions/809bb00b341e220e9eaeeccc/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/809bb00b341e220e9eaeeccc/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

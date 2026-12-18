@@ -364,6 +364,7 @@ FodyWeavers.xsd
 
 # DocFx
 /.docfx/wwwroot
+/.docfx/run-actions/
 /.docfx/api/**/*.yml
 !/.docfx/packages/**
 /.docfx/**/*.manifest

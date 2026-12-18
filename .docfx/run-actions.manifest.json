@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "id": "1d5a35da3ad7eaefbda2e491",
+      "exampleId": "Codebelt.Extensions.BenchmarkDotNet.BenchmarkWorkspaceOptionsExtensions#1",
+      "uid": "Codebelt.Extensions.BenchmarkDotNet.BenchmarkWorkspaceOptionsExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.BenchmarkDotNet@1.3.5",
+          "BenchmarkDotNet@0.15.8"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing BenchmarkDotNet.Configs;\nusing BenchmarkDotNet.Jobs;\nusing Codebelt.Extensions.BenchmarkDotNet;\nusing Perfolizer.Horology;\n\nnamespace MyBenchmarks;\n\npublic static class Program\n{\n    public static void Main()\n    {\n        var options = new BenchmarkWorkspaceOptions();\n\n        // fluent IConfig mutations normally require explicit reassignment; this helper does it for you\n        options.ConfigureBenchmarkDotNet(c => c.AddJob(\n            Job.Default\n                .WithWarmupCount(2)\n                .WithIterationTime(TimeInterval.FromMilliseconds(500))\n                .WithMaxIterationCount(25)\n                .WithId(\"LongRunning\")));\n\n        Console.WriteLine($\"Jobs: {string.Join(\", \", options.Configuration.GetJobs().Select(j => j.Id))}\");\n    }\n}"
+      }
+    },
+    {
+      "id": "36621eacb28a45eaa8ec9eae",
+      "exampleId": "Codebelt.Extensions.BenchmarkDotNet.BenchmarkWorkspaceOptions#1",
+      "uid": "Codebelt.Extensions.BenchmarkDotNet.BenchmarkWorkspaceOptions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.BenchmarkDotNet@1.3.5"
+        ],
+        "source": "using System;\nusing System.IO;\nusing Codebelt.Extensions.BenchmarkDotNet;\n\nnamespace MyBenchmarks;\n\npublic static class Program\n{\n    public static void Main()\n    {\n        var options = new BenchmarkWorkspaceOptions\n        {\n            // pin the workspace to a specific repository layout\n            RepositoryPath = Path.Combine(Path.GetTempPath(), \"MyBenchmarkRepo\"),\n            RepositoryTuningFolder = \"tuning\",\n            RepositoryReportsFolder = \"reports\",\n            TargetFrameworkMoniker = \"net10.0\",\n            BenchmarkProjectSuffix = \"Benchmarks\",\n            AllowDebugBuild = false,\n            SkipBenchmarksWithReports = true\n        };\n\n        // late-bind the BenchmarkDotNet artifacts path against the configured repository\n        options.PostConfigureOptions();\n\n        // throws InvalidOperationException if any required property is missing or whitespace\n        options.ValidateOptions();\n\n        Console.WriteLine($\"ArtifactsPath: {options.Configuration.ArtifactsPath}\");\n    }\n}"
+      }
+    },
+    {
+      "id": "774e803398cb9e49097c51e6",
+      "exampleId": "Codebelt.Extensions.BenchmarkDotNet.Console.BenchmarkProgram#1",
+      "uid": "Codebelt.Extensions.BenchmarkDotNet.Console.BenchmarkProgram",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.BenchmarkDotNet@1.3.5",
+          "Codebelt.Extensions.BenchmarkDotNet.Console@1.3.5",
+          "BenchmarkDotNet@0.15.8"
+        ],
+        "source": "using System;\nusing System.IO;\nusing System.Reflection;\nusing System.Threading.Tasks;\nusing BenchmarkDotNet.Attributes;\nusing Codebelt.Extensions.BenchmarkDotNet;\nusing Codebelt.Extensions.BenchmarkDotNet.Console;\n\nnamespace MyBenchmarks;\n\npublic static class Program\n{\n    public static async Task Main()\n    {\n        var repositoryPath = Path.Combine(Path.GetTempPath(), \"benchmark-host-\" + Guid.NewGuid().ToString(\"N\"));\n        var outputPath = Path.Combine(repositoryPath, \"tuning\", \"Example\", \"bin\", \"Release\", \"net10.0\");\n        Directory.CreateDirectory(outputPath);\n        try\n        {\n            File.Copy(Assembly.GetExecutingAssembly().Location, Path.Combine(outputPath, \"Example.Benchmarks.dll\"));\n            await BenchmarkProgram.RunAsync(new[] { \"--list\", \"flat\" }, setup: options =>\n            {\n                options.RepositoryPath = repositoryPath;\n                options.TargetFrameworkMoniker = \"net10.0\";\n                options.BenchmarkProjectSuffix = \"Benchmarks\";\n                options.AllowDebugBuild = false;\n            });\n        }\n        finally\n        {\n            Directory.Delete(repositoryPath, recursive: true);\n        }\n    }\n}\n\npublic class ExampleBenchmark\n{\n    [Benchmark]\n    public int Add() => 1 + 2;\n}"
+      }
+    },
+    {
+      "id": "809bb00b341e220e9eaeeccc",
+      "exampleId": "Codebelt.Extensions.BenchmarkDotNet.ServiceCollectionExtensions#1",
+      "uid": "Codebelt.Extensions.BenchmarkDotNet.ServiceCollectionExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.BenchmarkDotNet@1.3.5"
+        ],
+        "source": "using System;\nusing System.IO;\nusing System.Reflection;\nusing Codebelt.Extensions.BenchmarkDotNet;\nusing Microsoft.Extensions.DependencyInjection;\n\nnamespace MyBenchmarks;\n\n// a custom workspace registered through the generic overload\npublic sealed class FakeWorkspace : IBenchmarkWorkspace\n{\n    public Assembly[] LoadBenchmarkAssemblies() => Array.Empty<Assembly>();\n    public void PostProcessArtifacts() { }\n}\n\npublic static class Program\n{\n    public static void Main()\n    {\n        // default registration: registers BenchmarkWorkspace and the resolved options as singletons\n        var services = new ServiceCollection();\n        services.AddBenchmarkWorkspace(setup: o => o.BenchmarkProjectSuffix = \"Benchmarks\");\n        using (var provider = services.BuildServiceProvider())\n        {\n            var defaultWorkspace = provider.GetRequiredService<IBenchmarkWorkspace>();\n            var defaultOptions = provider.GetRequiredService<BenchmarkWorkspaceOptions>();\n            Console.WriteLine($\"default suffix: {defaultOptions.BenchmarkProjectSuffix}\");\n            Console.WriteLine($\"default workspace is shared: {ReferenceEquals(defaultWorkspace, provider.GetRequiredService<IBenchmarkWorkspace>())}\");\n        }\n\n        // generic registration: any IBenchmarkWorkspace implementation\n        var typed = new ServiceCollection();\n        typed.AddBenchmarkWorkspace<FakeWorkspace>(setup: o => o.RepositoryPath = Path.Combine(Path.GetTempPath(), \"MyRepo\"));\n        using (var typedProvider = typed.BuildServiceProvider())\n        {\n            var customWorkspace = typedProvider.GetRequiredService<IBenchmarkWorkspace>();\n            var customOptions = typedProvider.GetRequiredService<BenchmarkWorkspaceOptions>();\n            Console.WriteLine($\"custom assemblies: {customWorkspace.LoadBenchmarkAssemblies().Length}\");\n            Console.WriteLine($\"custom repository: {customOptions.RepositoryPath}\");\n        }\n    }\n}"
+      }
+    },
+    {
+      "id": "d93e5ed211e9248c20cba9ee",
+      "exampleId": "Codebelt.Extensions.BenchmarkDotNet.Console.BenchmarkContext#1",
+      "uid": "Codebelt.Extensions.BenchmarkDotNet.Console.BenchmarkContext",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.BenchmarkDotNet.Console@1.3.5"
+        ],
+        "source": "using System;\nusing Codebelt.Extensions.BenchmarkDotNet.Console;\n\nnamespace MyBenchmarks;\n\npublic static class Program\n{\n    public static void Main(string[] args)\n    {\n        var context = new BenchmarkContext(args);\n        // context.Args is the same array passed to Main, or an empty array when args is null\n        Console.WriteLine($\"BenchmarkContext received {context.Args.Length} argument(s).\");\n        foreach (var arg in context.Args)\n        {\n            Console.WriteLine($\"  - {arg}\");\n        }\n    }\n}"
+      }
+    },
+    {
+      "id": "f1629eb048a51753698d11a1",
+      "exampleId": "Codebelt.Extensions.BenchmarkDotNet.BenchmarkWorkspace#1",
+      "uid": "Codebelt.Extensions.BenchmarkDotNet.BenchmarkWorkspace",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.BenchmarkDotNet@1.3.5",
+          "BenchmarkDotNet@0.15.8"
+        ],
+        "source": "using System;\nusing System.IO;\nusing System.Reflection;\nusing BenchmarkDotNet.Attributes;\nusing Codebelt.Extensions.BenchmarkDotNet;\n\nnamespace MyBenchmarks;\n\npublic static class Program\n{\n    public static void Main()\n    {\n        var repositoryPath = Path.Combine(Path.GetTempPath(), \"benchmark-workspace-\" + Guid.NewGuid().ToString(\"N\"));\n        var outputPath = Path.Combine(repositoryPath, \"tuning\", \"Example\", \"bin\", \"Release\", \"net10.0\");\n        Directory.CreateDirectory(outputPath);\n        try\n        {\n            File.Copy(Assembly.GetExecutingAssembly().Location, Path.Combine(outputPath, \"Example.Benchmarks.dll\"));\n            var options = new BenchmarkWorkspaceOptions\n            {\n                RepositoryPath = repositoryPath,\n                TargetFrameworkMoniker = \"net10.0\"\n            };\n            options.PostConfigureOptions();\n            var workspace = new BenchmarkWorkspace(options);\n            Console.WriteLine($\"Loaded benchmark assemblies: {workspace.LoadBenchmarkAssemblies().Length}\");\n\n            var resultsPath = BenchmarkWorkspace.GetReportsResultsPath(options);\n            Directory.CreateDirectory(resultsPath);\n            File.WriteAllText(Path.Combine(resultsPath, \"Example-report.md\"), \"Example report\");\n            workspace.PostProcessArtifacts();\n            var reportPath = Path.Combine(BenchmarkWorkspace.GetReportsTuningPath(options), \"Example-report.md\");\n            Console.WriteLine($\"Report moved: {File.Exists(reportPath)}\");\n        }\n        finally\n        {\n            Directory.Delete(repositoryPath, recursive: true);\n        }\n    }\n}\n\npublic class ExampleBenchmark\n{\n    [Benchmark]\n    public int Add() => 1 + 2;\n}"
+      }
+    }
+  ]
+}
