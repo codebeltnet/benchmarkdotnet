@@ -12,15 +12,12 @@
       ],
       "dest": "api",
       "memberLayout": "separatePages",
-      "filter": "filterConfig.yml",
-      "properties": {
-        "TargetFramework": "net10.0"
-      }
+      "filter": "filterConfig.yml"
     }
   ],
   "build": {
     "xref": [
-      "https://docs.cuemon.net/xrefmap.yml?v=20260120",
+      "https://docs.cuemon.net/xrefmap.yml",
       "https://bootstrapper.codebelt.net/xrefmap.yml",
       "https://github.com/dotnet/docfx/raw/main/.xrefmap.json"
     ],
@@ -45,6 +42,11 @@
         "files": [
           "images/**"
         ]
+      },
+      {
+        "files": [
+          "run-actions/**"
+        ]
       }
     ],
     "globalMetadata": {
@@ -67,6 +69,7 @@
     "template": [
       "default",
       "modern",
+      "templates/modern",
       "templates/ms-style"
     ],
     "overwrite": [

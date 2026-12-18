@@ -1,0 +1,98 @@
+{
+  "examples": [
+    {
+      "uid": "Codebelt.Extensions.BenchmarkDotNet.Console.BenchmarkContext",
+      "exampleId": "Codebelt.Extensions.BenchmarkDotNet.Console.BenchmarkContext#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "538F36D1159AA119C0E6F4CE11FA572B32F71C18EE2BED9058B2C2D78E0FFDC2",
+      "whitespaceSha256": "538F36D1159AA119C0E6F4CE11FA572B32F71C18EE2BED9058B2C2D78E0FFDC2",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.BenchmarkDotNet.Console@1.3.5"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.BenchmarkDotNet.BenchmarkWorkspaceOptions",
+      "exampleId": "Codebelt.Extensions.BenchmarkDotNet.BenchmarkWorkspaceOptions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "F8A2FD092C4C4520053C55CE03ACAABA001DC92D99AD6580D102CB650485C183",
+      "whitespaceSha256": "F8A2FD092C4C4520053C55CE03ACAABA001DC92D99AD6580D102CB650485C183",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.BenchmarkDotNet@1.3.5"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.BenchmarkDotNet.ServiceCollectionExtensions",
+      "exampleId": "Codebelt.Extensions.BenchmarkDotNet.ServiceCollectionExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "D31F278DA75987CB02DA828661CA5B19AF6672EFDCD6F756C7D90EA12AF1F044",
+      "whitespaceSha256": "D31F278DA75987CB02DA828661CA5B19AF6672EFDCD6F756C7D90EA12AF1F044",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.BenchmarkDotNet@1.3.5"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.BenchmarkDotNet.BenchmarkWorkspaceOptionsExtensions",
+      "exampleId": "Codebelt.Extensions.BenchmarkDotNet.BenchmarkWorkspaceOptionsExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "9259F37BEA98D795DA652AB775CC71CE770ADA5919C96DAEDD97870217730660",
+      "whitespaceSha256": "9259F37BEA98D795DA652AB775CC71CE770ADA5919C96DAEDD97870217730660",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.BenchmarkDotNet@1.3.5",
+          "BenchmarkDotNet@0.15.8"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.BenchmarkDotNet.BenchmarkWorkspace",
+      "exampleId": "Codebelt.Extensions.BenchmarkDotNet.BenchmarkWorkspace#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "EC67F2280FB1DA9E31B718048620578446FA969655D066725D345676534672B0",
+      "whitespaceSha256": "EC67F2280FB1DA9E31B718048620578446FA969655D066725D345676534672B0",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.BenchmarkDotNet@1.3.5",
+          "BenchmarkDotNet@0.15.8"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.BenchmarkDotNet.Console.BenchmarkProgram",
+      "exampleId": "Codebelt.Extensions.BenchmarkDotNet.Console.BenchmarkProgram#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "C15A7BFB432C53C1670D950A2C67C8690DC6BAC260EFE14E5BDCA82BF3D2A6DE",
+      "whitespaceSha256": "C15A7BFB432C53C1670D950A2C67C8690DC6BAC260EFE14E5BDCA82BF3D2A6DE",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.BenchmarkDotNet@1.3.5",
+          "Codebelt.Extensions.BenchmarkDotNet.Console@1.3.5",
+          "BenchmarkDotNet@0.15.8"
+        ]
+      }
+    }
+  ]
+}
